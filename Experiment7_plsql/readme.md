@@ -50,7 +50,8 @@ END;
 Greater number is: 80
 
 **Output:**
-<img width="591" height="241" alt="image"src="https://github.com/user-attachments/assets/e4792608-f1f5-4e73-9b89-f7cedf073c1a" />
+
+<img width="597" height="232" alt="image" src="https://github.com/user-attachments/assets/50cd0c1c-09de-491e-95cd-2cc6099a9862" />
 
 ---
 
