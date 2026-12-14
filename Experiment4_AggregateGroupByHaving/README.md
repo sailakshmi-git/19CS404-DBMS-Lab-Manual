@@ -38,123 +38,279 @@ HAVING condition;
 
 **Question 1**
 --
--- Paste Question 1 here
+What is the average dosage prescribed for each medication?
+
+Sample tablePrescriptions Table
+```
+Medication     AvgDosage
+-------------  ----------
+Ciprofloxacin  500.0
+Doxorubicin    60.0
+Ibuprofen      400.0
+Levothyroxine  50.0
+Lisinopril     10.0
+MMR            0.5
+Pending        0.0
+Prenatal vita  1.0
+Sertraline     50.0
+Topiramate     25.0
+```
 
 ```sql
--- Paste your SQL code below for Question 1
+SELECT
+  Medication,
+  AVG(Dosage) AS AvgDosage
+FROM
+  Prescriptions
+GROUP BY
+  Medication;
+
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="688" height="791" alt="image" src="https://github.com/user-attachments/assets/cff82e72-e3b7-479a-9e8f-84aed894b240" />
 
 **Question 2**
 ---
--- Paste Question 2 here
+How many patients are there in each city?
+```
+Sample table: Patients Table
+
+Address     TotalPatients
+----------  -------------
+Berlin      3
+Chicago     4
+Mexico      3
+```
 
 ```sql
--- Paste your SQL code below for Question 2
+select Address,count(*)
+as TotalPatients
+from Patients
+group by Address
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="733" height="441" alt="image" src="https://github.com/user-attachments/assets/421258be-e361-4d51-802f-e15db4342e0c" />
+
 
 **Question 3**
----
--- Paste Question 3 here
+
+Write a SQL Query to find how many medications are prescribed for each patient?
+
+Sample table:MedicalRecords Table
+```
+PatientID   AvgMedications
+----------  --------------
+4           5
+6           1
+7           1
+8           3
+```
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT PatientID,COUNT(*) AS 
+AvgMedications
+FROM MedicalRecords
+GROUP BY PatientID;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="737" height="670" alt="image" src="https://github.com/user-attachments/assets/e4f06bb3-6b8f-4fb6-85bf-251bee2157ec" />
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL query to find the maximum purchase amount.
+
+Sample table: orders
+```
+ord_no      purch_amt   ord_date    customer_id  salesman_id
+
+----------  ----------  ----------  -----------  -----------
+
+70001       150.5       2012-10-05  3005         5002
+
+70009       270.65      2012-09-10  3001         5005
+
+70002       65.26       2012-10-05  3002         5001
+```
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT
+  MAX(purch_amt) AS MAXIMUM
+FROM
+  orders;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="717" height="542" alt="image" src="https://github.com/user-attachments/assets/0775c8fe-7661-4a4b-8d50-0df820a8b040" />
 
 **Question 5**
 ---
--- Paste Question 5 here
+Write a SQL query to find the total income of employees aged 40 or above.
+
+Table: employee
+```
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+age         INTEGER
+city        TEXT
+income      INTEGER
+```
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT
+  SUM(income) AS total_income
+FROM
+  employee
+WHERE
+  age >= 40;—
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="716" height="502" alt="image" src="https://github.com/user-attachments/assets/1215dbad-9a12-483f-b08a-777fd4732dea" />
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+Write a SQL query to find the number of employees whose age is greater than 32.
+
+Sample table: employee
 
 ```sql
--- Paste your SQL code below for Question 6
+SELECT
+  COUNT(*) AS COUNT
+FROM
+  employee
+WHERE
+  age > 32;
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="742" height="540" alt="image" src="https://github.com/user-attachments/assets/f327d5cc-f66b-47a3-82e2-637c79f0199a" />
 
 **Question 7**
 ---
--- Paste Question 7 here
+Write a SQL query to find the average length of names for people living in Chennai?
+
+Table: customer
+```
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT   
+city        TEXT
+email       TEXT
+phone       INTEGER
+```
 
 ```sql
--- Paste your SQL code below for Question 7
+SELECT
+  AVG(LENGTH(name)) AS avg_name_length
+FROM
+  customer
+WHERE
+  city = 'Chennai';
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="738" height="491" alt="image" src="https://github.com/user-attachments/assets/7b69ade1-244c-4e7b-a572-b18a8513781e" />
 
 **Question 8**
 ---
--- Paste Question 8 here
+Write the SQL query that accomplishes the grouping of data by joining date (jdate), calculates the maximum work hours for each date, and excludes dates where the maximum work hour is not greater than 12.
+
+Sample table: employee1
+
+```
+jdate       MAX(workhour)
+----------  -------------
+2004.0      15
+2006.0      15
+```
 
 ```sql
--- Paste your SQL code below for Question 8
+SELECT
+  jdate,
+  MAX(workhour) AS "MAX(workhour)"
+FROM
+  employee1
+GROUP BY
+  jdate
+HAVING
+  MAX(workhour) > 12;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="747" height="406" alt="image" src="https://github.com/user-attachments/assets/aabaa594-d829-4545-a30b-713eee2ac174" />
 
 **Question 9**
 ---
--- Paste Question 9 here
+Write the SQL query that achieves the grouping of data by occupation, calculates the total work hours for each occupation, and excludes occupations where the total work hour sum is not greater than 20.
+
+Sample table: employee1
+```
+occupation  SUM(workhour)
+----------  -------------
+Business    30
+Doctor      30
+Engineer    24
+Teacher     27
+```
 
 ```sql
--- Paste your SQL code below for Question 9
+SELECT
+  occupation,
+  SUM(workhour) AS "SUM(workhour)"
+FROM
+  employee1
+GROUP BY
+  occupation
+HAVING
+  SUM(workhour) > 20;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="737" height="516" alt="image" src="https://github.com/user-attachments/assets/cf885459-8705-48d0-b6d5-0855e0caa11a" />
 
 **Question 10**
 ---
--- Paste Question 10 here
+Write the SQL query that achieves the grouping of data by occupation, calculates the average work hours for each occupation, and includes only those occupations where the average work hour falls between 10 and 12.
+
+Sample table: employee1
+```
+occupation  AVG(workhour)
+----------  -------------
+Business    10.0
+Engineer    12.0
+```
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT
+  occupation,
+  AVG(workhour) AS "AVG(workhour)"
+FROM
+  employee1
+GROUP BY
+  occupation
+HAVING
+  AVG(workhour) BETWEEN 10 AND 12;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="730" height="382" alt="image" src="https://github.com/user-attachments/assets/e58963b2-ac43-4c5a-827e-808509898e3f" />
 
 
 ## RESULT
