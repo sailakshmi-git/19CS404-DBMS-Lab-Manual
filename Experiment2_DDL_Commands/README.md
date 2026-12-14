@@ -104,125 +104,167 @@ CREATE TABLE Table_Name (
 ```
 
 **Question 1**
---
--- Paste Question 1 here
 
-```sql
--- Paste your SQL code below for Question 1
+Create a table named Products with the following constraints: ProductID as INTEGER should be the primary key. ProductName as TEXT should be unique and not NULL. Price as REAL should be greater than 0. StockQuantity as INTEGER should be non-negative.
+```
+-- create table Products(
+ProductID integer primary key,
+ProductName text not null unique,
+Price real check(Price>0),
+StockQuantity integer check(StockQuantity>=0)
+);
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="722" height="577" alt="image" src="https://github.com/user-attachments/assets/aef32d16-9d75-4192-bb0e-723616211cfb" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+Write a SQL Query for inserting the below values in the table Customers
 
-```sql
--- Paste your SQL code below for Question 2
+ID NAME AGE ADDRESS SALARY
+
+```
+insert into Customers(ID,NAME,AGE,ADDRESS,SALARY)
+values(1,"Ramesh",32,"Ahmedabad",2000),(2,"Khilan",25,"Delhi",1500),(3,"Kaushik",23,"Kota",2000)
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="732" height="586" alt="image" src="https://github.com/user-attachments/assets/24917ce4-26b2-4292-a2db-f927f234d58b" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+Write a SQL Query to change the name of attribute "name" to "first_name" and add mobilenumber as number ,DOB as Date in the table Companies.
 
 ```sql
--- Paste your SQL code below for Question 3
+alter table Companies rename column name to first_name;
+alter table Companies add mobilenumber number;
+alter table Companies add column DOB Date;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="740" height="595" alt="image" src="https://github.com/user-attachments/assets/94a82928-f118-45c1-afdc-2117502b372d" />
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL query to Add a new column Mobilenumber as number in the Student_details table.
+
+Sample table: Student_details
+
+cid name type notnu dflt_value pk
+
 
 ```sql
--- Paste your SQL code below for Question 4
+alter table Student_details add column Mobilenumber number;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="732" height="593" alt="image" src="https://github.com/user-attachments/assets/c1763f86-6307-4287-b45a-ddc416391857" />
 
 **Question 5**
 ---
--- Paste Question 5 here
+Create a table named Customers with the following columns:
+
+CustomerID as INTEGER Name as TEXT Email as TEXT JoinDate as DATETIME
 
 ```sql
--- Paste your SQL code below for Question 5
+create table Customers(
+CustomerID INTEGER,
+Name TEXT,
+Email TEXT,
+JoinDate DATETIME);
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="726" height="588" alt="image" src="https://github.com/user-attachments/assets/044f6d3f-d12e-4fac-aa00-8c0f865b638a" />
 
 **Question 6**
 ---
--- Paste Question 6 here
+create a table named jobs including columns job_id, job_title, min_salary and max_salary, and make sure that, the default value for job_title is blank and min_salary is 8000 and max_salary is NULL will be entered automatically at the time of insertion if no value assigned for the specified columns.
 
 ```sql
--- Paste your SQL code below for Question 6
+create table jobs(
+job_id,
+job_title default"",
+min_salary integer default 8000,
+max_salary integer);
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="742" height="592" alt="image" src="https://github.com/user-attachments/assets/7c8bab39-9b4c-4bf3-a61f-487d4856cfef" />
 
 **Question 7**
----
--- Paste Question 7 here
-
+Create a table named Shipments with the following constraints: ShipmentID as INTEGER should be the primary key. ShipmentDate as DATE. SupplierID as INTEGER should be a foreign key referencing Suppliers(SupplierID). OrderID as INTEGER should be a foreign key referencing Orders(OrderID).
 ```sql
--- Paste your SQL code below for Question 7
+create table Shipments (
+ShipmentID integer primary key,
+ShipmentDate date,
+SupplierID integer,
+OrderID integer,
+FOREIGN KEY (SupplierID) references Suppliers(SupplierID),
+FOREIGN KEY (OrderID) references Orders(OrderID)
+);
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="740" height="585" alt="image" src="https://github.com/user-attachments/assets/138bdb6e-de6e-4d68-b4a9-db379a732e9c" />
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+Insert the below data into the Employee table, allowing the Department and Salary columns to take their default values.
+
+EmployeeID Name Position
 
 ```sql
--- Paste your SQL code below for Question 8
+insert into Employee(EmployeeID,Name,Position)
+values(4,"Emily White","Analyst");
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="725" height="592" alt="image" src="https://github.com/user-attachments/assets/b72a9c0c-b9d6-459f-a177-9bd29297eeda" />
 
 **Question 9**
 ---
--- Paste Question 9 here
-
+Create a table named Invoices with the following constraints: InvoiceID as INTEGER should be the primary key. InvoiceDate as DATE. Amount as REAL should be greater than 0. DueDate as DATE should be greater than the InvoiceDate. OrderID as INTEGER should be a foreign key referencing Orders(OrderID).
 ```sql
--- Paste your SQL code below for Question 9
+create table Invoices(
+InvoiceID integer primary key,
+InvoiceDate fate,
+Amount real check(Amount>0),
+DueDate date check(DueDate>InvoiceDate),
+OrderID integer,
+foreign key (OrderID) references Orders(OrderID));
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="737" height="587" alt="image" src="https://github.com/user-attachments/assets/22cbd987-3e8d-4cb6-a08e-bc901b3a777a" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+Insert all books from Out_of_print_books into Books
+
+Table attributes are ISBN, Title, Author, Publisher, YearPublished
 
 ```sql
--- Paste your SQL code below for Question 10
+insert into Books select * from Out_of_print_books
 ```
 
 **Output:**
 
-![Output10](output.png)
-
+<img width="732" height="578" alt="image" src="https://github.com/user-attachments/assets/0494f706-31ad-4cc5-941d-26a64d82bdd9" />
 
 ## RESULT
 Thus, the SQL queries to implement different types of constraints and DDL commands have been executed successfully.
